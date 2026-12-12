@@ -17,13 +17,14 @@
     <div class="eyebrow">A score-based experiment · category theory × music</div>
     <h1>How does a dance<br>become a topos?</h1>
     <p>A transparent, worked reading of Johann Sebastian Bach’s <em>Orchestral Suite No. 2 in B minor</em>, BWV 1067. We begin exactly where you proposed: notes as objects and intervals as morphisms, then add compositional paths, transformations between paths, and a sheaf model for local musical knowledge.</p>
-    <div class="scope"><strong>Scope, stated plainly:</strong> suite-wide form is mapped across all eight movements. The event-by-event calculations below use the machine-readable score for movement VII, the Menuet: 34 measures and 8 parts. I have not inferred note-level results for the other seven movements.</div>
+    <div class="scope"><strong>Scope, stated plainly:</strong> suite-wide form is mapped across the seven movement groups. The event-by-event calculations below use the machine-readable score for the Menuet (movement VI): 34 measures and 8 parts. I have not inferred note-level results for the other six movement groups.</div>
   </header>
-  <nav><div class="wrap navrow"><a href="#suite">Suite map</a><a href="#method">Reasoning</a><a href="#worked">Worked 2-cell</a><a href="#network">Explore notes</a><a href="#topos">From sheaf to topos</a><a href="#sources">Sources</a></div></nav>
+  <div class="wrap" style="padding-bottom:1.4rem"><div class="card"><div class="tag">Listen to the whole suite</div><p>The Netherlands Bach Society has a complete performance with movement-by-movement navigation.</p><a class="pill" href="https://www.bachvereniging.nl/en/bwv/bwv-1067" target="_blank" rel="noreferrer">Listen: BWV 1067 · Netherlands Bach Society</a></div></div>
+  <nav><div class="wrap navrow"><a href="#suite">Suite map</a><a href="#method">Reasoning</a><a href="#build">Build the higher category</a><a href="#worked">Worked 2-cell</a><a href="#network">Explore notes</a><a href="#topos">From sheaf to topos</a><a href="#sources">Sources</a></div></nav>
   <main class="wrap">
     <section id="suite">
-      <div class="eyebrow">01 · The whole piece</div><h2>Eight movements, one tonal home</h2>
-      <p class="intro">The suite is not one continuous melody. It is a sequence of dance and overture forms sharing a tonal and instrumental world. Their relations are higher-level morphisms between movement-shaped objects; where the Bach Choir describes recapitulation, da capo returns, or variation, those links are explicit below.</p>
+      <div class="eyebrow">01 · The whole piece</div><h2>Seven movement groups, one tonal home</h2>
+      <p class="intro">The suite is not one continuous melody. It is a sequence of dance and overture forms sharing a tonal and instrumental world. The Polonaise and its Double are grouped together in the standard seven-part listing. Their relations are higher-level morphisms between movement-shaped objects; where the Bach Choir describes recapitulation, da capo returns, or variation, those links are explicit below.</p>
       <div class="grid three" id="movement-grid"></div>
       <div class="callout" style="margin-top:1rem"><b>Musical reading.</b> The suite's clearest large-scale relation is return-with-difference: Bourrée I returns after Bourrée II, and the Polonaise returns after its Double. The Double keeps the Polonaise theme while shifting it into the continuo and adding an ornate flute line. These are useful examples of composition, variation, and a higher relation between a theme and its transformed realization. <span class="muted">[1]</span></div>
     </section>
@@ -38,8 +39,17 @@
       </div>
       <div class="card" style="margin-top:1rem"><h3>What makes a musical relation formal?</h3><p>We do not label an interval “expressive” by arithmetic alone. We first record a checkable pattern (pitches, interval sequence, rhythm, voice, and position), then interpret it against score context and established form. For example, the recurring contour <span class="mono">−2, −1, −2</span> is a measurable relation. Calling it a descending four-note gesture is a musical description. Connecting its recurrence to phrase structure is an interpretation, which stays marked as such.</p></div>
     </section>
+    <section id="build">
+      <div class="eyebrow">03 · Construct it visibly</div><h2>From four notes to a 3-cell</h2>
+      <p class="intro">Use the steps to see the added structure. This is a tiny excerpt from the Menuet, not a claim that the entire score is already a topos.</p>
+      <div class="controls" aria-label="Higher-category construction steps">
+        <button type="button" data-build="0">1 · Events</button><button type="button" data-build="1">2 · Arrows</button><button type="button" data-build="2">3 · Compose</button><button type="button" data-build="3">4 · Repeat (2-cell)</button><button type="button" data-build="4">5 · Across parts (3-cell)</button><button type="button" data-build="5">6 · Local-to-global</button>
+      </div>
+      <div class="grid two"><div class="chartbox"><svg id="build-svg" viewBox="0 0 760 300" role="img" aria-label="Step-by-step diagram from note objects to repeated paths and a candidate 3-cell"></svg></div><article class="card"><div class="tag" id="build-label">Step 1</div><h3 id="build-title">Score events become objects</h3><p id="build-copy">The four score events are E5, D5, C♯5, and B4. Each event also retains its measure, beat, duration, and instrument.</p><div class="equation" id="build-equation">E5 · D5 · C♯5 · B4</div></article></div>
+      <p class="small">The 3-cell is a model choice: it compares two 2-cells that express the same repeat relation, one in flute and one in violin I. The site/sheaf step is a separate construction that adds score windows, restrictions, covers, and a gluing rule.</p>
+    </section>
     <section id="worked">
-      <div class="eyebrow">03 · A concrete higher cell</div><h2>The same descent, twice—and in two parts</h2>
+      <div class="eyebrow">04 · A concrete higher cell</div><h2>The same descent, twice—and in two parts</h2>
       <p class="intro">In the Menuet score, the flute has the exact four-note path <span class="mono">E5 → D5 → C♯5 → B4</span> in measures 20 and 30. Each note lasts half a beat. The first violin doubles this same path in those same measures.</p>
       <div class="grid two">
         <div class="card"><div class="tag">Flute · measure 20</div><div class="equation">E5 <span class="muted">−2</span> D5 <span class="muted">−1</span> C♯5 <span class="muted">−2</span> B4</div><div class="tag" style="margin-top:1rem">Flute · measure 30</div><div class="equation">E5 <span class="muted">−2</span> D5 <span class="muted">−1</span> C♯5 <span class="muted">−2</span> B4</div><p class="small">Both paths have the same source and target, the same spelled pitches, the same interval sequence, and the same half-beat rhythm. They are parallel morphisms in the pitch-object category.</p></div>
@@ -55,7 +65,7 @@
       </div>
     </section>
     <section id="network">
-      <div class="eyebrow">04 · Computed from score events</div><h2>Explore the Menuet note network</h2>
+      <div class="eyebrow">05 · Computed from score events</div><h2>Explore the Menuet note network</h2>
       <p class="intro">The event table has 1,196 pitched note occurrences from eight score parts. The graph below shows successive attacks for one selected line; each edge is an interval morphism. Use the measure controls to zoom into the repeated descent or browse another part.</p>
       <div id="stats" class="statrow"></div>
       <div class="controls">
@@ -72,7 +82,7 @@
       <p class="small">The motif search compares sequences of consecutive single-note attacks within a notated line. It ignores grace notes and skips simultaneous groups; the score table still retains those events. This is a contour detector, not a complete theory of motif identity.</p>
     </section>
     <section id="topos">
-      <div class="eyebrow">05 · Sheaves and the topos step</div><h2>Make local musical knowledge glue</h2>
+      <div class="eyebrow">06 · Sheaves and the topos step</div><h2>Make local musical knowledge glue</h2>
       <p class="intro">A category of notes and intervals does not automatically make a topos. We add local regions and a restriction rule. This step is a construction on the score, not a claim that the piece secretly “is” a topos.</p>
       <div class="grid two">
         <article class="card"><h3>Base category of regions</h3><p>Take score windows as objects: a bar, an adjacent pair of bars, a phrase-sized group, and unions of such windows. Arrows are inclusions. Restriction maps forget everything outside the smaller window.</p><div class="equation">U ⊆ V ⇒ restriction F(V) → F(U)</div></article>
@@ -84,10 +94,10 @@
       <p class="small">The site in this prototype is specified conceptually, not computed as a full sheaf category. The numerical note graph and motif witnesses are computed; the topos layer states the precise additional data and gluing law needed to formalize them.</p>
     </section>
     <section id="sources">
-      <div class="eyebrow">06 · Provenance and limits</div><h2>What was read—and what was inferred</h2>
+      <div class="eyebrow">07 · Provenance and limits</div><h2>What was read—and what was inferred</h2>
       <ul class="source-list">
-        <li><b>Score used for event extraction:</b> <a href="https://scorebase.org/scores/30852" target="_blank" rel="noreferrer">ScoreBase, BWV 1067 score entry</a>. Its MusicXML/MXL data lists 34 measures in 3/4 and eight parts; the 3/4, 34-measure section matches the Menuet discussed as movement VII in the eight-section view used here. The calculation here is restricted to this score section.</li>
-        <li><b>Movement order and form:</b> <a href="https://bach.org/education/bwv-1067/" target="_blank" rel="noreferrer">The Bach Choir of Bethlehem’s BWV 1067 guide</a>, which describes eight movements, the French-overture design, rondeau refrain, Bourrée da capo, Polonaise/Double relation, and the Menuet’s binary triple-meter character.</li>
+        <li><b>Score used for event extraction:</b> <a href="https://scorebase.org/scores/30852" target="_blank" rel="noreferrer">ScoreBase, BWV 1067 score entry</a>. Its MusicXML/MXL data lists 34 measures in 3/4 and eight parts; the 3/4, 34-measure section matches the Menuet (movement VI in the seven-part listing). The calculation here is restricted to this score section.</li>
+        <li><b>Movement order and form:</b> <a href="https://www.bachvereniging.nl/en/bwv/bwv-1067" target="_blank" rel="noreferrer">The Netherlands Bach Society’s BWV 1067 performance and guide</a>, which provides the complete performance and lists seven movement groups.</li>
         <li><b>Composition metadata and historical score catalog:</b> <a href="https://imslp.org/wiki/Orchestral_Suite_No.2_in_B_minor,_BWV_1067_(Bach,_Johann_Sebastian)" target="_blank" rel="noreferrer">IMSLP’s BWV 1067 archive</a>.</li>
       </ul>
       <p class="warning"><b>Interpretive boundary:</b> the counts and repeated-note paths are outputs of the MusicXML event list. Statements about dance character, phrase role, or what a transformation means are music-theoretical readings. The 2-cell and 3-cell names are our explicit formalization choices, not standard labels attached to Bach’s composition.</p>
@@ -100,13 +110,29 @@
       ['II','Rondeau','Recurring refrain with contrasting couplets','refrain relation'],
       ['III','Sarabande','Slow triple-meter dance; flute doubles first violin','doubling / texture'],
       ['IV','Bourrée I & II','Two binary dances; Bourrée I returns da capo','return after contrast'],
-      ['V','Polonaise','Stately triple-meter dance with repeated rhythmic figures','theme'],
-      ['V · Double','Double','Variation: theme moves into continuo; flute decorates it','theme / variation'],
-      ['VII','Menuet','Moderate binary movement in triple meter','note-level data'],
-      ['VIII','Badinerie','Lively flute-featured closing dance','contrast / close']
+      ['V','Polonaise & Double','Stately triple-meter dance followed by its variation','theme / variation'],
+      ['VI','Menuet','Moderate binary movement in triple meter','note-level data'],
+      ['VII','Badinerie','Lively flute-featured closing dance','contrast / close']
     ];
     const grid=document.getElementById('movement-grid');
     movementData.forEach(m=>{const d=document.createElement('article');d.className='card movement';d.innerHTML=`<div class="num">${m[0]}</div><h3>${m[1]}</h3><div class="kind">${m[3]}</div><p class="small">${m[2]}</p>`;grid.append(d)});
+    const buildSteps=[
+      ['Score events become objects','The four score events are E5, D5, C♯5, and B4. Each event also retains its measure, beat, duration, and instrument.','E5 · D5 · C♯5 · B4'],
+      ['Draw interval morphisms','Consecutive notes in one score line give directed arrows. The labels record signed semitone motion and elapsed time.','E5 —(−2, ½ beat)→ D5 —(−1, ½)→ C♯5 —(−2, ½)→ B4'],
+      ['Compose the path','Composition follows score order. The interval and duration labels add, yielding a single path from E5 to B4.','(−2)+(−1)+(−2)=−5 semitones; duration = 1.5 beats'],
+      ['Compare two occurrences','The score repeats the exact path in measures 20 and 30. A 2-cell α records this repeat while retaining the shared endpoints and internal pattern.','α: p₂₀ ⇒ p₃₀'],
+      ['Compare the repeat relations','The same two-occurrence relation appears in flute and violin I. A candidate 3-cell Θ compares those 2-cells themselves.','Θ: α_flute ⇒ β_violin I'],
+      ['Add the topos structure','Use score windows as a base category, inclusions as arrows, and coherent readings as sections. Compatible readings on overlaps must glue uniquely.','Sh(C,J): sheaves of coherent score readings']
+    ];
+    function drawBuild(step){const svg=document.getElementById('build-svg'),NS='http://www.w3.org/2000/svg';svg.innerHTML='';const add=(tag,a,t)=>{const e=document.createElementNS(NS,tag);Object.entries(a).forEach(([k,v])=>e.setAttribute(k,v));if(t)e.textContent=t;svg.append(e);return e};
+      const nodes=['E5','D5','C♯5','B4'], xs=[90,280,470,660], y=70;
+      const text=(x,y,t,color='#edf1e9',size=16)=>add('text',{x,y,fill:color,'font-size':size,'text-anchor':'middle'},t);
+      if(step<=2){nodes.forEach((n,i)=>{add('circle',{cx:xs[i],cy:y,r:27,fill:'#20323a',stroke:step===0?'#e0bd77':'#87cfb0','stroke-width':2});text(xs[i],y+6,n)});if(step>=1)for(let i=0;i<3;i++){add('line',{x1:xs[i]+32,y1:y,x2:xs[i+1]-35,y2:y,stroke:'#87cfb0','stroke-width':2});text((xs[i]+xs[i+1])/2,y-13,['−2','−1','−2'][i],'#e0bd77',13)};if(step===2){add('path',{d:'M90 125 C210 220 545 220 660 125',fill:'none',stroke:'#e0bd77','stroke-width':2});text(375,222,'composite path: −5 semitones / 1.5 beats','#e0bd77',14)}}
+      else if(step<=4){['Flute · m20','Flute · m30','Violin I · m20','Violin I · m30'].forEach((lab,i)=>text(i%2?610:180,i<2?42:170,lab,'#e0bd77',13));[[180,610,75,'α'],[180,610,203,'β']].forEach(([x1,x2,yy,l])=>{text(x1,yy-20,'E5 → D5 → C♯5 → B4','#edf1e9',14);text(x2,yy-20,'E5 → D5 → C♯5 → B4','#edf1e9',14);add('line',{x1:x1+50,y1:yy,x2:x2-55,y2:yy,stroke:'#87cfb0','stroke-width':2});text((x1+x2)/2,yy-10,`2-cell ${l}`,'#87cfb0',13)});if(step===4){add('path',{d:'M690 75 C735 75 735 203 690 203',fill:'none',stroke:'#e0bd77','stroke-width':2});text(710,143,'Θ','#e0bd77',15)}}
+      else {['window U₁','window U₂','overlap U₁∩U₂','union U₁∪U₂'].forEach((n,i)=>{const x=[110,310,510,670][i],yy=i===2?205:85;add('rect',{x:x-62,y:yy-25,width:124,height:50,rx:9,fill:'#20323a',stroke:i===2?'#e0bd77':'#547078'});text(x,yy+5,n,'#edf1e9',13)});[[172,248],[372,448],[572,608]].forEach(([x1,x2])=>add('line',{x1,y1:85,x2,y2:205,stroke:'#87cfb0','stroke-width':2,'stroke-dasharray':'4 4'}));text(390,280,'agree on overlaps → one coherent global reading','#e0bd77',14)}
+      document.getElementById('build-label').textContent=`Step ${step+1}`;document.getElementById('build-title').textContent=buildSteps[step][0];document.getElementById('build-copy').textContent=buildSteps[step][1];document.getElementById('build-equation').textContent=buildSteps[step][2];document.querySelectorAll('[data-build]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.build)===step?'true':'false'));
+    }
+    document.querySelectorAll('[data-build]').forEach(b=>b.addEventListener('click',()=>drawBuild(Number(b.dataset.build))));drawBuild(0);
     const pitchNames=['C','C♯/D♭','D','D♯/E♭','E','F','F♯/G♭','G','G♯/A♭','A','A♯/B♭','B'];
     const noteName=n=>n.pitch.replace('#','♯').replace('b','♭');
     const intervalName=x=>`${x>0?'+':''}${x} st`;
