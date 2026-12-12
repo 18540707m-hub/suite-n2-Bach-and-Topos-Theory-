@@ -4,7 +4,7 @@
 
 The repository was empty when this work began. I built a score-based prototype rather than extend existing code.
 
-The suite-level map uses the eight-section view: Ouverture, Rondeau, Sarabande, Bourrées I & II, Polonaise, Double, Menuet, Badinerie. The event-level calculations are narrower: they use the 34-measure, 3/4, eight-part MusicXML section from the ScoreBase entry. I identify that section as the Menuet from its meter, extent, score content, and the movement descriptions; the MusicXML itself carries only the generic work title. That identification is therefore an explicit source interpretation.
+The suite-level map follows the Netherlands Bach Society’s seven-group listing: Ouverture, Rondeau, Sarabande, Bourrée I & II, Polonaise, Minuet, Badinerie. The Polonaise’s Double is treated as its variation within movement V, not as an eighth movement. The event-level calculations are narrower: they use the 34-measure, 3/4, eight-part MusicXML section from the ScoreBase entry. I identify that section as the Menuet (movement VI) from its meter, extent, score content, and the movement descriptions; the MusicXML itself carries only the generic work title. That identification is therefore an explicit source interpretation.
 
 The extracted score data contains 1,196 pitched note occurrences, 38 distinct pitch-and-octave values, and 1,240 successive-attack arrows across the eight parts. Each event retains its part, voice, staff, score measure, beat, duration, pitch spelling, and MIDI pitch number. The full event list is in `data/menuet-note-network.json`.
 
@@ -50,7 +50,7 @@ The large-scale analogy is not that every movement is a note or that the whole s
 ## Sources and reproducibility
 
 - Score entry and MXL download: <https://scorebase.org/scores/30852>
-- Movement descriptions and forms: <https://bach.org/education/bwv-1067/>
+- Movement list, listening performance, and descriptions: <https://www.bachvereniging.nl/en/bwv/bwv-1067>
 - IMSLP score catalog: <https://imslp.org/wiki/Orchestral_Suite_No.2_in_B_minor,_BWV_1067_(Bach,_Johann_Sebastian)>
 
 To rebuild the event JSON, download the compressed MusicXML from the ScoreBase entry, then run:
@@ -60,3 +60,9 @@ python tools/analyze_musicxml.py /path/to/the-score.mxl --out data/menuet-note-n
 ```
 
 The score-analysis script preserves the note-level source spelling and emits the derived interval graph and repeated-contour candidates. Review the score section identity and the MusicXML transcription before using the counts as a scholarly edition claim.
+
+## Interactive demonstration
+
+The site includes a six-step visualization for the exact E5–D5–C♯5–B4 descent: score events as pitch objects; interval-labelled arrows; path composition; a 2-cell for the repeat from measure 20 to 30; a candidate 3-cell comparing that repeat relation in flute and violin I; and a separate local-to-global sheaf sketch. The final step is explanatory: the repository specifies the site and gluing law but does not compute the full sheaf category.
+
+A full-suite performance is linked from the site: the Netherlands Bach Society’s BWV 1067 page, which provides movement-by-movement navigation.
