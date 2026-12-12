@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a20">
+  <title>Bach BWV 1067 — a categorical reading</title>
+  <style>
+    :root{--bg:#101a20;--panel:#19272e;--panel2:#20323a;--ink:#edf1e9;--muted:#a8b7b5;--gold:#e0bd77;--mint:#87cfb0;--blue:#8db5dc;--line:#39515a;--rose:#e99c91}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 82% 0%,#263d43 0,transparent 36rem),var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:var(--mint)}a:hover{color:#b7f2d7}button,select{font:inherit;color:var(--ink);background:#263a42;border:1px solid #547078;border-radius:9px;padding:.6rem .75rem}button{cursor:pointer}button:hover{border-color:var(--gold)}.wrap{width:min(1120px,92vw);margin:auto}.hero{padding:4.5rem 0 2.6rem}.eyebrow,.tag{color:var(--gold);text-transform:uppercase;letter-spacing:.13em;font-size:.74rem;font-weight:700}.hero h1{font-family:Georgia,serif;font-weight:500;line-height:1.04;font-size:clamp(2.6rem,8vw,5rem);max-width:850px;margin:.8rem 0 1rem}.hero p{color:var(--muted);font-size:1.12rem;max-width:760px}.scope{border-left:3px solid var(--gold);background:#1b2a30;padding:.85rem 1rem;margin:1.4rem 0;color:#e6e8dc;max-width:850px}.scope strong{color:var(--gold)}nav{position:sticky;top:0;z-index:4;background:#101a20eb;backdrop-filter:blur(12px);border-block:1px solid var(--line)}nav .navrow{display:flex;gap:1.1rem;overflow:auto;padding:.65rem 0;white-space:nowrap}nav a{text-decoration:none;color:var(--muted);font-size:.9rem}nav a:hover{color:var(--gold)}section{padding:3.4rem 0;border-bottom:1px solid #26383f}h2{font:500 clamp(1.8rem,4vw,2.8rem)/1.15 Georgia,serif;margin:.3rem 0 .9rem}h3{font-size:1.08rem;margin:.1rem 0 .5rem}p{margin:.45rem 0 .8rem}.intro{color:var(--muted);max-width:760px}.grid{display:grid;gap:1rem}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:linear-gradient(145deg,var(--panel),#162329);border:1px solid var(--line);border-radius:14px;padding:1.1rem}.card p,.small{color:var(--muted)}.movement{min-height:145px}.movement .num{color:var(--gold);font:1.4rem Georgia,serif}.movement h3{margin:.25rem 0}.movement .kind{font-size:.8rem;color:var(--mint)}.equation{font:1.1rem Georgia,serif;color:var(--gold);background:#101b21;border-radius:10px;padding:.8rem;overflow:auto}.stages{counter-reset:step}.stage{position:relative;padding:1rem 1rem 1rem 3.6rem}.stage:before{counter-increment:step;content:counter(step);position:absolute;left:1rem;top:.9rem;border:1px solid var(--gold);color:var(--gold);border-radius:50%;width:1.75rem;height:1.75rem;text-align:center;line-height:1.7rem;font-family:Georgia,serif}.callout{border:1px solid #6a5e3f;background:#29291f;border-radius:12px;padding:1rem;color:#ece6d3}.result{font:1.05rem Georgia,serif;color:var(--mint)}.controls{display:flex;flex-wrap:wrap;align-items:end;gap:.8rem;margin:1rem 0}.controls label{display:grid;gap:.35rem;color:var(--muted);font-size:.85rem}.controls select{min-width:150px}.controls button{min-height:44px}.chartbox{overflow:auto;background:#111e24;border:1px solid var(--line);border-radius:12px;padding:.5rem}.chartbox svg{display:block;min-width:720px;width:100%;height:auto}.statrow{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.2rem 0}.stat{background:#1a292f;border:1px solid var(--line);border-radius:11px;padding:.7rem .9rem;min-width:122px}.stat b{display:block;font:1.6rem Georgia,serif;color:var(--gold)}.stat span{font-size:.78rem;color:var(--muted)}.scroll{overflow:auto;max-height:320px;border:1px solid var(--line);border-radius:10px}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:.5rem .65rem;border-bottom:1px solid #30434a;white-space:nowrap}th{position:sticky;top:0;background:#213239;color:var(--gold)}td{color:#dde4df}.motif{border-left:3px solid var(--mint);padding:.5rem .75rem;background:#1a292e;margin:.6rem 0}.muted{color:var(--muted)}.footer{padding:2.5rem 0 4rem;color:var(--muted);font-size:.9rem}.source-list li{margin:.5rem 0}.pill{display:inline-block;border:1px solid #52696e;border-radius:99px;padding:.1rem .5rem;color:var(--mint);font-size:.78rem}.warning{color:#f0d3a0}.diagram{overflow:auto}.diagram svg{display:block;max-width:100%;min-width:600px;margin:0 auto}.mono{font-family:ui-monospace,SFMono-Regular,monospace}.hidden{display:none}
+    @media(max-width:720px){.grid.two,.grid.three{grid-template-columns:1fr}.hero{padding-top:3rem}.movement{min-height:unset}.wrap{width:min(100% - 28px,1120px)}}
+  </style>
+</head>
+<body>
+  <header class="hero wrap">
+    <div class="eyebrow">A score-based experiment · category theory × music</div>
+    <h1>How does a dance<br>become a topos?</h1>
+    <p>A transparent, worked reading of Johann Sebastian Bach’s <em>Orchestral Suite No. 2 in B minor</em>, BWV 1067. We begin exactly where you proposed: notes as objects and intervals as morphisms, then add compositional paths, transformations between paths, and a sheaf model for local musical knowledge.</p>
+    <div class="scope"><strong>Scope, stated plainly:</strong> suite-wide form is mapped across all eight movements. The event-by-event calculations below use the machine-readable score for movement VII, the Menuet: 34 measures and 8 parts. I have not inferred note-level results for the other seven movements.</div>
+  </header>
+  <nav><div class="wrap navrow"><a href="#suite">Suite map</a><a href="#method">Reasoning</a><a href="#worked">Worked 2-cell</a><a href="#network">Explore notes</a><a href="#topos">From sheaf to topos</a><a href="#sources">Sources</a></div></nav>
+  <main class="wrap">
+    <section id="suite">
+      <div class="eyebrow">01 · The whole piece</div><h2>Eight movements, one tonal home</h2>
+      <p class="intro">The suite is not one continuous melody. It is a sequence of dance and overture forms sharing a tonal and instrumental world. Their relations are higher-level morphisms between movement-shaped objects; where the Bach Choir describes recapitulation, da capo returns, or variation, those links are explicit below.</p>
+      <div class="grid three" id="movement-grid"></div>
+      <div class="callout" style="margin-top:1rem"><b>Musical reading.</b> The suite's clearest large-scale relation is return-with-difference: Bourrée I returns after Bourrée II, and the Polonaise returns after its Double. The Double keeps the Polonaise theme while shifting it into the continuo and adding an ornate flute line. These are useful examples of composition, variation, and a higher relation between a theme and its transformed realization. <span class="muted">[1]</span></div>
+    </section>
+    <section id="method">
+      <div class="eyebrow">02 · The reasoning</div><h2>From a note to a site</h2>
+      <p class="intro">A mathematical structure must preserve musical distinctions that matter: pitch, spelling, time, instrument, and context. A pitch alone cannot tell us whether it is a repeated E5, an E♭, or the same pitch in another voice.</p>
+      <div class="grid two stages">
+        <article class="card stage"><h3>Objects: pitch values</h3><p>Use pitches such as E5, D5, C♯5, and B4 as objects. A score event is a time-stamped occurrence of one pitch object, with measure, beat, duration, and part recorded as its context.</p><div class="equation">event e ↦ (pitch, measure, beat, duration, part)</div></article>
+        <article class="card stage"><h3>1-morphisms: performed transitions</h3><p>Between consecutive attacks in one notated line, draw a directed arrow labelled by signed semitone interval and elapsed beats. The score supplies the arrow; its musical reading can distinguish step, leap, repeated tone, and direction.</p><div class="equation">E5 → D5 = −2 semitones</div></article>
+        <article class="card stage"><h3>Composition: paths through a line</h3><p>Compose adjacent arrows in time. Their signed intervals add and their durations add. So E5 → D5 → C♯5 → B4 composes to an E5 → B4 path of −5 semitones over 1.5 beats.</p><div class="equation">(−2) + (−1) + (−2) = −5</div></article>
+        <article class="card stage"><h3>2-morphisms: same endpoints, meaningful re-use</h3><p>When two different score passages give paths with the same pitch endpoints, a 2-cell can record why we regard them as equivalent: exact repetition, transposition, rhythmic augmentation, or ornamented variation. The label matters; endpoint equality alone is too weak.</p><div class="equation">α: path at bar 20 ⇒ path at bar 30</div></article>
+      </div>
+      <div class="card" style="margin-top:1rem"><h3>What makes a musical relation formal?</h3><p>We do not label an interval “expressive” by arithmetic alone. We first record a checkable pattern (pitches, interval sequence, rhythm, voice, and position), then interpret it against score context and established form. For example, the recurring contour <span class="mono">−2, −1, −2</span> is a measurable relation. Calling it a descending four-note gesture is a musical description. Connecting its recurrence to phrase structure is an interpretation, which stays marked as such.</p></div>
+    </section>
+    <section id="worked">
+      <div class="eyebrow">03 · A concrete higher cell</div><h2>The same descent, twice—and in two parts</h2>
+      <p class="intro">In the Menuet score, the flute has the exact four-note path <span class="mono">E5 → D5 → C♯5 → B4</span> in measures 20 and 30. Each note lasts half a beat. The first violin doubles this same path in those same measures.</p>
+      <div class="grid two">
+        <div class="card"><div class="tag">Flute · measure 20</div><div class="equation">E5 <span class="muted">−2</span> D5 <span class="muted">−1</span> C♯5 <span class="muted">−2</span> B4</div><div class="tag" style="margin-top:1rem">Flute · measure 30</div><div class="equation">E5 <span class="muted">−2</span> D5 <span class="muted">−1</span> C♯5 <span class="muted">−2</span> B4</div><p class="small">Both paths have the same source and target, the same spelled pitches, the same interval sequence, and the same half-beat rhythm. They are parallel morphisms in the pitch-object category.</p></div>
+        <div class="card"><div class="tag">Violin I · measures 20 and 30</div><div class="equation">E5 → D5 → C♯5 → B4</div><p>This supplies two levels of comparison:</p><ol><li><b>2-cell α:</b> the flute path at measure 20 is related to its reappearance at measure 30.</li><li><b>2-cell β:</b> the same repeat relation holds in violin I.</li><li><b>Candidate 3-cell Θ:</b> Θ: α ⇒ β records that this repeated-path relation itself is shared across two instrumental layers.</li></ol><p class="small">This is a deliberate 3-categorical model of the score, not a canonical structure that Bach wrote down. The evidence is the repeated event pattern; the choice to promote its cross-part agreement to a 3-cell is our mathematical modelling decision.</p></div>
+      </div>
+      <div class="diagram card" style="margin-top:1rem">
+        <svg viewBox="0 0 780 180" role="img" aria-label="Diagram: flute repetition and violin repetition linked by a candidate 3-cell">
+          <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 Z" fill="#87cfb0"/></marker></defs>
+          <text x="24" y="42" fill="#e0bd77" font-size="16">Flute</text><rect x="126" y="18" width="160" height="45" rx="9" fill="#20323a" stroke="#547078"/><text x="145" y="46" fill="#edf1e9" font-size="14">path · bar 20</text><rect x="530" y="18" width="160" height="45" rx="9" fill="#20323a" stroke="#547078"/><text x="549" y="46" fill="#edf1e9" font-size="14">path · bar 30</text><path d="M290 40 H520" stroke="#87cfb0" stroke-width="2" marker-end="url(#arrow)"/><text x="380" y="31" fill="#a8b7b5" font-size="13">2-cell α</text>
+          <text x="24" y="122" fill="#e0bd77" font-size="16">Violin I</text><rect x="126" y="94" width="160" height="45" rx="9" fill="#20323a" stroke="#547078"/><text x="145" y="122" fill="#edf1e9" font-size="14">path · bar 20</text><rect x="530" y="94" width="160" height="45" rx="9" fill="#20323a" stroke="#547078"/><text x="549" y="122" fill="#edf1e9" font-size="14">path · bar 30</text><path d="M290 116 H520" stroke="#87cfb0" stroke-width="2" marker-end="url(#arrow)"/><text x="380" y="107" fill="#a8b7b5" font-size="13">2-cell β</text>
+          <path d="M725 42 C760 42 760 116 725 116" fill="none" stroke="#e0bd77" stroke-width="2" marker-end="url(#arrow)"/><text x="697" y="85" fill="#e0bd77" font-size="13">Θ</text><text x="126" y="166" fill="#a8b7b5" font-size="12">Each box contains E5 → D5 → C♯5 → B4 (−2, −1, −2)</text>
+        </svg>
+      </div>
+    </section>
+    <section id="network">
+      <div class="eyebrow">04 · Computed from score events</div><h2>Explore the Menuet note network</h2>
+      <p class="intro">The event table has 1,196 pitched note occurrences from eight score parts. The graph below shows successive attacks for one selected line; each edge is an interval morphism. Use the measure controls to zoom into the repeated descent or browse another part.</p>
+      <div id="stats" class="statrow"></div>
+      <div class="controls">
+        <label>Part<select id="part-select"></select></label>
+        <label>Voice<select id="voice-select"></select></label>
+        <label>From score measure<select id="from-select"></select></label>
+        <label>Through score measure<select id="to-select"></select></label>
+        <button id="motif-button" type="button">Show the repeated descent</button>
+      </div>
+      <div class="chartbox"><svg id="chart" viewBox="0 0 1000 390" role="img" aria-label="Interactive pitch path and interval arrows"></svg></div>
+      <p id="chart-caption" class="small"></p>
+      <h3 style="margin-top:1.5rem">Interval paths in view</h3><div class="scroll"><table><thead><tr><th>From event</th><th>Interval</th><th>To event</th><th>Measure</th><th>Elapsed beats</th></tr></thead><tbody id="edge-table"></tbody></table></div>
+      <h3 style="margin-top:1.5rem">Frequent exact interval contours</h3><div id="motifs" class="grid two"></div>
+      <p class="small">The motif search compares sequences of consecutive single-note attacks within a notated line. It ignores grace notes and skips simultaneous groups; the score table still retains those events. This is a contour detector, not a complete theory of motif identity.</p>
+    </section>
+    <section id="topos">
+      <div class="eyebrow">05 · Sheaves and the topos step</div><h2>Make local musical knowledge glue</h2>
+      <p class="intro">A category of notes and intervals does not automatically make a topos. We add local regions and a restriction rule. This step is a construction on the score, not a claim that the piece secretly “is” a topos.</p>
+      <div class="grid two">
+        <article class="card"><h3>Base category of regions</h3><p>Take score windows as objects: a bar, an adjacent pair of bars, a phrase-sized group, and unions of such windows. Arrows are inclusions. Restriction maps forget everything outside the smaller window.</p><div class="equation">U ⊆ V ⇒ restriction F(V) → F(U)</div></article>
+        <article class="card"><h3>Local sections</h3><p>For each region U, let F(U) be assignments of pitch, interval, rhythm, and voice to the score events in U. A section is valid only if its events respect the note transitions and score timing.</p><div class="equation">F(U) = coherent score readings on U</div></article>
+        <article class="card"><h3>Choose covers from musical overlap</h3><p>Cover a phrase window by smaller consecutive windows that overlap at shared bars or phrase boundaries. On an overlap, two readings must agree on the note events and transitions they both include.</p><div class="equation">sᵢ|Uᵢ∩Uⱼ = sⱼ|Uᵢ∩Uⱼ</div></article>
+        <article class="card"><h3>Sheaf condition</h3><p>If compatible local readings agree on every overlap, require one unique global reading on the union. The resulting category of set-valued sheaves on this site is a Grothendieck topos.</p><div class="equation">Sh(C, J) is a topos</div></article>
+      </div>
+      <div class="callout" style="margin-top:1rem"><b>What the topos adds:</b> it lets us compare local interpretations without losing their context. For example, a descending contour can be recognized in a flute window and a violin window; agreement on their shared score positions constrains how those local readings fit into the larger Menuet. Whether a particular analytical feature should glue is a modelling choice: exact pitches, interval contour, and harmonic function can each have different restriction rules.</div>
+      <p class="small">The site in this prototype is specified conceptually, not computed as a full sheaf category. The numerical note graph and motif witnesses are computed; the topos layer states the precise additional data and gluing law needed to formalize them.</p>
+    </section>
+    <section id="sources">
+      <div class="eyebrow">06 · Provenance and limits</div><h2>What was read—and what was inferred</h2>
+      <ul class="source-list">
+        <li><b>Score used for event extraction:</b> <a href="https://scorebase.org/scores/30852" target="_blank" rel="noreferrer">ScoreBase, BWV 1067 score entry</a>. Its MusicXML/MXL data lists 34 measures in 3/4 and eight parts; the 3/4, 34-measure section matches the Menuet discussed as movement VII in the eight-section view used here. The calculation here is restricted to this score section.</li>
+        <li><b>Movement order and form:</b> <a href="https://bach.org/education/bwv-1067/" target="_blank" rel="noreferrer">The Bach Choir of Bethlehem’s BWV 1067 guide</a>, which describes eight movements, the French-overture design, rondeau refrain, Bourrée da capo, Polonaise/Double relation, and the Menuet’s binary triple-meter character.</li>
+        <li><b>Composition metadata and historical score catalog:</b> <a href="https://imslp.org/wiki/Orchestral_Suite_No.2_in_B_minor,_BWV_1067_(Bach,_Johann_Sebastian)" target="_blank" rel="noreferrer">IMSLP’s BWV 1067 archive</a>.</li>
+      </ul>
+      <p class="warning"><b>Interpretive boundary:</b> the counts and repeated-note paths are outputs of the MusicXML event list. Statements about dance character, phrase role, or what a transformation means are music-theoretical readings. The 2-cell and 3-cell names are our explicit formalization choices, not standard labels attached to Bach’s composition.</p>
+    </section>
+  </main>
+  <footer class="footer wrap">A small, inspectable model: every drawn arrow can be traced to a note event; every higher cell is named with its modelling rule.</footer>
+  <script>
+    const movementData=[
+      ['I','Ouverture','French overture: slow dotted opening, imitative fast middle, slow return','return / contrast'],
+      ['II','Rondeau','Recurring refrain with contrasting couplets','refrain relation'],
+      ['III','Sarabande','Slow triple-meter dance; flute doubles first violin','doubling / texture'],
+      ['IV','Bourrée I & II','Two binary dances; Bourrée I returns da capo','return after contrast'],
+      ['V','Polonaise','Stately triple-meter dance with repeated rhythmic figures','theme'],
+      ['V · Double','Double','Variation: theme moves into continuo; flute decorates it','theme / variation'],
+      ['VII','Menuet','Moderate binary movement in triple meter','note-level data'],
+      ['VIII','Badinerie','Lively flute-featured closing dance','contrast / close']
+    ];
+    const grid=document.getElementById('movement-grid');
+    movementData.forEach(m=>{const d=document.createElement('article');d.className='card movement';d.innerHTML=`<div class="num">${m[0]}</div><h3>${m[1]}</h3><div class="kind">${m[3]}</div><p class="small">${m[2]}</p>`;grid.append(d)});
+    const pitchNames=['C','C♯/D♭','D','D♯/E♭','E','F','F♯/G♭','G','G♯/A♭','A','A♯/B♭','B'];
+    const noteName=n=>n.pitch.replace('#','♯').replace('b','♭');
+    const intervalName=x=>`${x>0?'+':''}${x} st`;
+    let data, allLines=[], activeMotif=false;
+    async function readScoreData(){const r=await fetch('./data/menuet-note-network.json.gz.b64');if(!r.ok)throw new Error('score data unavailable');const encoded=(await r.text()).trim();const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));data=JSON.parse(await new Response(stream).text());init()}
+    readScoreData().catch(()=>{document.getElementById('chart-caption').textContent='Could not load the note data. Open this page through GitHub Pages or a local web server in a browser with gzip decompression support.'});
+    function init(){
+      const s=data.stats;
+      const stats=[['1,196','note events'],['1,240','interval arrows'],['8','notated parts'],['34','measures'],['38','distinct pitches']];
+      document.getElementById('stats').innerHTML=stats.map(x=>`<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+      allLines=data.lines.filter(x=>x.noteCount>1);
+      const parts=[...new Map(allLines.map(l=>[l.part,l.partName])).entries()];
+      const ps=document.getElementById('part-select');ps.innerHTML=parts.map(([id,name])=>`<option value="${id}">${name}</option>`).join('');
+      data.measures.forEach(m=>{document.getElementById('from-select').add(new Option(m.number,m.number));document.getElementById('to-select').add(new Option(m.number,m.number))});
+      document.getElementById('from-select').value='19';document.getElementById('to-select').value='31';
+      ps.addEventListener('change',()=>fillVoices());
+      ['voice-select','from-select','to-select'].forEach(id=>document.getElementById(id).addEventListener('change',()=>{activeMotif=false;draw()}));
+      document.getElementById('motif-button').addEventListener('click',()=>{document.getElementById('part-select').value='P1';fillVoices('1');document.getElementById('from-select').value='20';document.getElementById('to-select').value='30';activeMotif=true;draw()});
+      fillVoices('1');renderMotifs();draw();
+    }
+    function fillVoices(prefer){const p=document.getElementById('part-select').value;const vs=[...new Set(allLines.filter(l=>l.part===p).map(l=>l.voice))];const el=document.getElementById('voice-select');el.innerHTML=vs.map(v=>`<option value="${v}">Voice ${v}</option>`).join('');el.value=vs.includes(prefer)?prefer:vs[0];draw()}
+    function draw(){if(!data)return;const p=document.getElementById('part-select').value,v=document.getElementById('voice-select').value;let from=Number(document.getElementById('from-select').value),to=Number(document.getElementById('to-select').value);if(to<from)[from,to]=[to,from];
+      const ns=data.notes.filter(n=>n.part===p&&n.voice===v&&Number(n.measure)>=from&&Number(n.measure)<=to).sort((a,b)=>a.beat-b.beat||a.midi-b.midi);
+      const svg=document.getElementById('chart'), W=1000,H=390,L=60,R=25,T=22,B=48;svg.innerHTML='';
+      if(!ns.length){document.getElementById('chart-caption').textContent='No note events in this line and range.';return}
+      const minBeat=Math.min(...ns.map(n=>n.beat)),maxBeat=Math.max(...ns.map(n=>n.beat+n.duration),minBeat+1),minMidi=Math.min(...ns.map(n=>n.midi))-2,maxMidi=Math.max(...ns.map(n=>n.midi))+2;
+      const X=b=>L+(b-minBeat)/(maxBeat-minBeat)*(W-L-R),Y=m=>H-B-(m-minMidi)/(maxMidi-minMidi)*(H-T-B);
+      const NS='http://www.w3.org/2000/svg', add=(tag,attrs,text)=>{let e=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,val])=>e.setAttribute(k,val));if(text!==undefined)e.textContent=text;svg.append(e);return e};
+      for(let m=from;m<=to;m++){let bar=data.measures.find(x=>Number(x.number)===m);if(!bar)continue;let x=X(bar.startBeat);add('line',{x1:x,y1:T,x2:x,y2:H-B,stroke:'#344b52','stroke-dasharray':'3 5'});add('text',{x:x+3,y:H-15,fill:'#a8b7b5','font-size':'11'},`m${m}`)}
+      for(let pitch=Math.ceil(minMidi/2)*2;pitch<=maxMidi;pitch+=2){let y=Y(pitch);add('line',{x1:L,y1:y,x2:W-R,y2:y,stroke:'#263c43'});let oct=Math.floor(pitch/12)-1;add('text',{x:8,y:y+4,fill:'#a8b7b5','font-size':'11'},`${pitchNames[pitch%12]}${oct}`)}
+      const lineId=`${p}:${v}:1`, lineEdges=data.edges.filter(e=>e.line===lineId);const noteMap=new Map(ns.map(n=>[n.id,n]));
+      lineEdges.forEach(e=>{const a=noteMap.get(e.from),b=noteMap.get(e.to);if(!a||!b)return;const highlighted=activeMotif&&[20,30].includes(Number(a.measure))&&Number(a.midi)===76&&Number(b.midi)===74;add('line',{x1:X(a.beat),y1:Y(a.midi),x2:X(b.beat),y2:Y(b.midi),stroke:highlighted?'#e0bd77':'#87cfb0','stroke-width':highlighted?3:1.5,opacity:highlighted?1:.56});if(highlighted)add('text',{x:(X(a.beat)+X(b.beat))/2,y:(Y(a.midi)+Y(b.midi))/2-8,fill:'#e0bd77','font-size':'11'},intervalName(e.semitones))});
+      ns.forEach(n=>{let c=add('circle',{cx:X(n.beat),cy:Y(n.midi),r:n.grace?3.2:4.4,fill:n.grace?'#8db5dc':'#edf1e9',stroke:'#101a20','stroke-width':'1'});let t=add('title',{},`${noteName(n)} · measure ${n.measure} · beat ${n.beatInMeasure} · ${n.duration} beats${n.grace?' · grace':''}`)});
+      const rows=lineEdges.filter(e=>noteMap.has(e.from)&&noteMap.has(e.to));document.getElementById('edge-table').innerHTML=rows.slice(0,180).map(e=>{let a=noteMap.get(e.from),b=noteMap.get(e.to);return `<tr><td>${noteName(a)}</td><td>${intervalName(e.semitones)}</td><td>${noteName(b)}</td><td>${a.measure} → ${b.measure}</td><td>${e.timeBeats}</td></tr>`}).join('');
+      const lname=allLines.find(l=>l.part===p&&l.voice===v)?.partName||p;document.getElementById('chart-caption').textContent=`${lname} · voice ${v} · measures ${from}–${to}. Each point is a score event; each segment joins successive attacks in this voice. Blue points mark grace notes. Table shows ${Math.min(rows.length,180)} of ${rows.length} arrows in view.`;
+    }
+    function renderMotifs(){const arr=data.stats.topMotifs.filter(m=>m.line==='P1:1:1').slice(0,6);document.getElementById('motifs').innerHTML=arr.map(m=>`<article class="card"><div class="tag">Flute · exact interval contour</div><div class="equation">${m.intervals.map(intervalName).join(' → ')}</div><p>${m.distinctOccurrences} occurrences · measures ${m.occurrences.map(o=>o.measure).join(', ')} · endpoints range from ${m.occurrences[0].startPitch} to ${m.occurrences[0].endPitch} in the first listed instance.</p></article>`).join('')}
+  </script>
+</body>
+</html>
