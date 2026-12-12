@@ -4,7 +4,7 @@ An inspectable static page that develops a note-to-interval category, finds repe
 
 ## Open it
 
-Open `index.html` through GitHub Pages or serve this folder locally:
+Open the live GitHub Pages site at `https://18540707m-hub.github.io/suite-n2-Bach-and-Topos-Theory-/` or serve this folder locally:
 
 ```bash
 python -m http.server 8000
@@ -14,8 +14,8 @@ Then visit `http://localhost:8000`.
 
 ## Scope
 
-- The suite-level overview describes the eight-section view and the documented return/variation relations across the work.
-- Event-level note and interval computations use the 34-measure, 3/4, eight-part MusicXML section identified as the Menuet.
+- The suite-level overview follows the standard seven-movement-group listing and the documented return/variation relations across the work.
+- Event-level note and interval computations use the 34-measure, 3/4, eight-part MusicXML section identified as the Menuet (movement VI).
 - The data JSON contains 1,196 note events and 1,240 transition arrows. The musical interpretation and the higher-cell/topos construction are explicitly distinguished from these computed records.
 - The score file itself is not bundled. The computed event data is stored as gzip-compressed, base64 text; the page decompresses it in the browser. Its source and the complete modelling rationale are linked in the page and recorded in [analysis.md](analysis.md).
 
